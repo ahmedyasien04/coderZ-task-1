@@ -1,0 +1,44 @@
+using Microsoft.AspNetCore.Mvc;
+using UniversityManagmentSystem.Application.Services.Interfaces;
+using UniversityManagmentSystem.Application;
+
+namespace UniversityManagmentSystem.API.Controllers;
+[ApiController]
+[Route("api/[Controller]")]
+    public sealed class StudentController(IStudentService service):ControllerBase
+    {
+    [HttpPost]
+    public async Task<ActionResult<StudentRequestDTO>> CreateNewStudent([FromBody]StudentRequestDTO dto,CancellationToken cancellationToken)
+    {
+        var student=await service.CreateNewStudent(dto,cancellationToken);
+        return CreatedAtAction(nameof(GetStudentById),new{id=student.Id},student);
+    }
+   [HttpGet("{id:int}")]
+    public async Task<ActionResult<StudentResponseDTO?>> GetStudentById(int id,CancellationToken cancellationToken)
+    {
+        var student=await service.GetStudentById(id,cancellationToken);
+        if(student is null) return NotFound();
+        else return Ok(student);
+    }
+    [HttpGet]
+    public async Task<ActionResult<IReadOnlyCollection<StudentResponseDTO?>>> GetAllStudents(CancellationToken cancellationToken)
+    {
+        var students=await service.GetAllStudents(cancellationToken);
+        return Ok(students);
+        
+    }
+    [HttpPut]
+    public async Task<ActionResult<bool>> UpdateStudent([FromBody] StudentRequestDTO dto,CancellationToken cancellationToken)
+    {
+        var updated=await service.UpdateStudent(dto,cancellationToken);
+        if(updated is false) return NotFound();
+
+        return NoContent();
+    }
+    [HttpDelete("{id:int}")]  
+    public async Task<IActionResult> DeleteStudent( int id,CancellationToken cancellationToken)
+    {
+        service.DeleteStudent(id,cancellationToken);
+        return NoContent();
+    }  
+    }

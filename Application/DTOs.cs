@@ -1,0 +1,14 @@
+namespace UniversityManagmentSystem.Application;
+
+    public record DepartmentRequestDTO(int Id, string name, string description);
+    public record StudentRequestDTO(int Id,string name,string email, DateOnly birthdate,
+                                   DateTime cretaedAt, int deptId);
+    public record CourseRequestDTO(string code, string name, int creditHours);
+    public record StudentCourseRequestDTO(int studentId, String courseCode,
+                                         string studentName,string courseName);
+    public record DepartmentResponseDTO(int id,string name, string description);
+   public record StudentResponseDTO(int Id,string name,string email, DateOnly birthdate,
+                                   DateTime cretaedAt, int deptId);
+   public record CourseResponseDTO(string code, string name, int creditHours);
+   public record StudentCourseResponseDTO(int Id,string name,string email, DateOnly birthdate,
+                                         DateTime cretaedAt, int deptId); 
