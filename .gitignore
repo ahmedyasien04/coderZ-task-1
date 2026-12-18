@@ -1,0 +1,5 @@
+#To keep .obj, and .bin out the repo
+[Bb]in/
+[Oo]bj/
+.bin/
+.obj/
