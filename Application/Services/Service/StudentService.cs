@@ -39,11 +39,13 @@ namespace UniversityManagmentSystem.Application.Services.Service;
             if(!updated) return false;
             else return true;
     }
-   public async void DeleteStudent(int id, CancellationToken cancellationToken)
+   public async Task<bool> DeleteStudent(int id, CancellationToken cancellationToken)
     {
         var student =repo.GetStudent(id,cancellationToken);
-        if(student is not null)
-        repo.DeleteStudent(id,cancellationToken);
+        if(student is not null){
+       await repo.DeleteStudent(id,cancellationToken);
+        return true;}
+        else return false;
     }
     private static StudentResponseDTO MapToResponseDTO(Student student)=>new (student.StudentId,student.StudentName
     ,student.StudentEmail,student.StudentDateOfBirth,student.StudentCreatedAt,student.DepartmentId);

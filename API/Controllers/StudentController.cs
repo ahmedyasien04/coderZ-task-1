@@ -36,9 +36,11 @@ namespace UniversityManagmentSystem.API.Controllers;
         return NoContent();
     }
     [HttpDelete("{id:int}")]  
-    public async Task<IActionResult> DeleteStudent( int id,CancellationToken cancellationToken)
+    public async Task<ActionResult<bool>> DeleteStudent( int id,CancellationToken cancellationToken)
     {
-        service.DeleteStudent(id,cancellationToken);
+        var deleted=await service.DeleteStudent(id,cancellationToken);
+        if(deleted is false)return NotFound();
+        
         return NoContent();
     }  
     }

@@ -5,5 +5,5 @@ namespace UniversityManagmentSystem.Application.Services.Interfaces;
         Task<IReadOnlyCollection<StudentResponseDTO>> GetAllStudents(CancellationToken cancellationToken);
         Task<StudentResponseDTO?> GetStudentById(int id, CancellationToken cancellationToken);
         Task<bool> UpdateStudent(StudentRequestDTO studentdto, CancellationToken cancellationToken);
-        void DeleteStudent(int id, CancellationToken cancellationToken); 
+        Task<bool> DeleteStudent(int id, CancellationToken cancellationToken); 
     }

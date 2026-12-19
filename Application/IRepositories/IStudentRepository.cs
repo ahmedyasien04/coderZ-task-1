@@ -7,5 +7,5 @@ namespace UniversityManagmentSystem.Application.IRepositories;
         Task<IReadOnlyCollection<Student>> GetAll(CancellationToken cancellationToken);
         Task<Student?> GetStudent(int Id, CancellationToken cancellationToken);
         Task<bool> UpdateStudent(Student student, CancellationToken cancellationToken);
-        void DeleteStudent(int id, CancellationToken cancellationToken); 
+        Task<bool> DeleteStudent(int id, CancellationToken cancellationToken); 
     }
