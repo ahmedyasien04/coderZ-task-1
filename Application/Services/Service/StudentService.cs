@@ -28,16 +28,15 @@ namespace UniversityManagmentSystem.Application.Services.Service;
         var student=await repo.GetStudent(id,cancellationToken);
         return student is null ? null :MapToResponseDTO(student);
     }
-    public async Task<bool> UpdateStudent(StudentRequestDTO studentdto, CancellationToken cancellationToken)
+    public async Task<bool> UpdateStudent(int id,UpdateStudentRequestDTO studentdto, CancellationToken cancellationToken)
     {
-        int id=studentdto.Id;
         var student=await repo.GetStudent(id,cancellationToken);
         if(student is null) return false;
+        
         student.UpdateStudent(studentdto.name,studentdto.email,studentdto.birthdate,
-            studentdto.cretaedAt,studentdto.deptId);
-            var updated=await repo.UpdateStudent(student,cancellationToken);
-            if(!updated) return false;
-            else return true;
+            studentdto.createdAt,studentdto.deptId);
+            return await repo.UpdateStudent(student,cancellationToken);
+           
     }
    public async Task<bool> DeleteStudent(int id, CancellationToken cancellationToken)
     {

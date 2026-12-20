@@ -14,4 +14,6 @@ namespace UniversityManagmentSystem.Application;
                                          DateTime cretaedAt, int deptId); 
 
     public record CreateStudentRequestDTO(string name, string email, DateOnly birthdate,
-                                         DateTime createdAt, int deptId);                                     
+                                         DateTime createdAt, int deptId); 
+     public record UpdateStudentRequestDTO(string name, string email, DateOnly birthdate,
+                                         DateTime createdAt, int deptId);  

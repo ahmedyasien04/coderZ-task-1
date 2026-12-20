@@ -90,17 +90,27 @@ namespace UniversityManagmentSystem.Infrastructure;
   public async Task<bool> UpdateStudent(Student student, CancellationToken cancellationToken)
     {
         const string sql="""
-        UPDATE * FROM Students WHERE StudentId=@id;
+        UPDATE Students
+        SET StudentName = @StudentName,
+            StudentEmail = @StudentEmail,
+            DateOfBirth = @DateOfBirth,
+            CreatedAt = @CreatedAt,
+            DeptId = @DeptId
+        WHERE StudentId = @id;
         """;
         await using var connection=new SqlConnection(_connectionString);
         await connection.OpenAsync(cancellationToken);
 
         await using var command=new SqlCommand(sql,connection);
-        command.Parameters.Add("@id",System.Data.SqlDbType.Int).Value=student.StudentId;
+        command.Parameters.Add("@id", SqlDbType.Int).Value = student.StudentId;
+        command.Parameters.Add("@StudentName", SqlDbType.NVarChar, 50).Value = student.StudentName;
+        command.Parameters.Add("@StudentEmail", SqlDbType.NVarChar, 50).Value = student.StudentEmail;
+        command.Parameters.Add("@DateOfBirth", SqlDbType.Date).Value = student.StudentDateOfBirth.ToDateTime(TimeOnly.MinValue);
+        command.Parameters.Add("@CreatedAt", SqlDbType.DateTime).Value = student.StudentCreatedAt;
+        command.Parameters.Add("@DeptId", SqlDbType.Int).Value = student.DepartmentId;
 
-        await using var reader=await command.ExecuteReaderAsync(System.Data.CommandBehavior.SingleRow,cancellationToken);
-        if(!await reader.ReadAsync(cancellationToken))return false;
-        else return true;
+        var rowsAffected=await command.ExecuteNonQueryAsync(cancellationToken);
+        return rowsAffected>0;
     }
    
    public async Task<bool> DeleteStudent(int id, CancellationToken cancellationToken)

@@ -8,9 +8,11 @@ namespace UniversityManagmentSystem.API.Controllers;
     public sealed class StudentController(IStudentService service):ControllerBase
     {
     [HttpPost]
-    public async Task<ActionResult<CreateStudentRequestDTO>> CreateNewStudent([FromBody]CreateStudentRequestDTO dto,CancellationToken cancellationToken)
+    public async Task<ActionResult<StudentResponseDTO>> CreateNewStudent([FromBody]CreateStudentRequestDTO dto,CancellationToken cancellationToken)
     {
         var student=await service.CreateNewStudent(dto,cancellationToken);
+        if(student is null) return Problem("Failed to create");
+
         return CreatedAtAction(nameof(GetStudentById),new{id=student.Id},student);
     }
    [HttpGet("{id:int}")]
@@ -27,10 +29,10 @@ namespace UniversityManagmentSystem.API.Controllers;
         return Ok(students);
         
     }
-    [HttpPut]
-    public async Task<ActionResult<bool>> UpdateStudent([FromBody] StudentRequestDTO dto,CancellationToken cancellationToken)
+    [HttpPut("{id:int}")]
+    public async Task<ActionResult<bool>> UpdateStudent(int id,[FromBody] UpdateStudentRequestDTO dto,CancellationToken cancellationToken)
     {
-        var updated=await service.UpdateStudent(dto,cancellationToken);
+        var updated=await service.UpdateStudent(id,dto,cancellationToken);
         if(updated is false) return NotFound();
 
         return NoContent();
