@@ -12,3 +12,6 @@ namespace UniversityManagmentSystem.Application;
    public record CourseResponseDTO(string code, string name, int creditHours);
    public record StudentCourseResponseDTO(int Id,string name,string email, DateOnly birthdate,
                                          DateTime cretaedAt, int deptId); 
+
+    public record CreateStudentRequestDTO(string name, string email, DateOnly birthdate,
+                                         DateTime createdAt, int deptId);                                     

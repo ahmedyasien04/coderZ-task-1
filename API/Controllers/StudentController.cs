@@ -8,7 +8,7 @@ namespace UniversityManagmentSystem.API.Controllers;
     public sealed class StudentController(IStudentService service):ControllerBase
     {
     [HttpPost]
-    public async Task<ActionResult<StudentRequestDTO>> CreateNewStudent([FromBody]StudentRequestDTO dto,CancellationToken cancellationToken)
+    public async Task<ActionResult<CreateStudentRequestDTO>> CreateNewStudent([FromBody]CreateStudentRequestDTO dto,CancellationToken cancellationToken)
     {
         var student=await service.CreateNewStudent(dto,cancellationToken);
         return CreatedAtAction(nameof(GetStudentById),new{id=student.Id},student);

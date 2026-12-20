@@ -1,4 +1,3 @@
-
 using UniversityManagmentSystem.Application.Services.Interfaces;
 using UniversityManagmentSystem.Domain.Entities;
 using UniversityManagmentSystem.Infrastructure;
@@ -10,12 +9,13 @@ namespace UniversityManagmentSystem.Application.Services.Service;
     {
         repo=studentRepository;
     }
-    public async Task<StudentResponseDTO?> CreateNewStudent(StudentRequestDTO studentdto,CancellationToken cancellationToken)
+    public async Task<StudentResponseDTO?> CreateNewStudent(CreateStudentRequestDTO studentdto,CancellationToken cancellationToken)
     {
-        var student=Student.Create(studentdto.Id,studentdto.name,studentdto.email,
-                                  studentdto.birthdate,studentdto.cretaedAt,studentdto.deptId);
-        await repo.CreateStudent(student,cancellationToken);
-        return MapToResponseDTO(student);                          
+        var student=Student.CreateStudent(studentdto.name,studentdto.email,
+                                  studentdto.birthdate,studentdto.createdAt,studentdto.deptId);
+        var created=await repo.CreateStudent(student,cancellationToken);
+       if(created is null)return null;
+        return MapToResponseDTO(created);                          
     }   
     public async Task<IReadOnlyCollection<StudentResponseDTO>> GetAllStudents(CancellationToken cancellationToken)
     {

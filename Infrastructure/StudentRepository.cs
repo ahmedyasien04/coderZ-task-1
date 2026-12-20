@@ -16,9 +16,10 @@ namespace UniversityManagmentSystem.Infrastructure;
     {
 
         const string sql="""
-        INSERT INTO Students(StudentId, StudentName,StudentEmail,
+        INSERT INTO Students(StudentName,StudentEmail,
         DateOfBirth,CreatedAt,DeptId) 
-        VALUES (@StudentId,@StudentName,@StudentEmail,@DateOfBirth,
+        OUTPUT INSERTED.StudentId 
+        VALUES (@StudentName,@StudentEmail,@DateOfBirth,
                @CreatedAt,@DeptId);
         """;
         await using var connection=new SqlConnection(_connectionString);
@@ -26,16 +27,27 @@ namespace UniversityManagmentSystem.Infrastructure;
 
         await using var command=new SqlCommand(sql, connection);
 
-        command.Parameters.Add("@StudentId",SqlDbType.Int).Value=student.StudentId;
         command.Parameters.Add("@StudentName",SqlDbType.NVarChar,50).Value=student.StudentName;
         command.Parameters.Add("@StudentEmail",SqlDbType.NVarChar,50).Value=student.StudentEmail;
         command.Parameters.Add("@DateOfBirth",SqlDbType.Date).Value=student.StudentDateOfBirth;
         command.Parameters.Add("@CreatedAt",SqlDbType.DateTime).Value=student.StudentCreatedAt;
         command.Parameters.Add("@DeptId",SqlDbType.Int).Value=student.DepartmentId;
 
-         await using var reader = await command.ExecuteReaderAsync(cancellationToken);
-         if(!await reader.ReadAsync(cancellationToken)) return null;
-         return MapStudent(reader);
+        var scalar=await command.ExecuteScalarAsync(cancellationToken);
+        if(scalar is null or DBNull)
+        return null;
+
+        var generatedId=Convert.ToInt32(scalar);
+
+         return Student.Create
+        (
+            generatedId,
+            student.StudentName,
+            student.StudentEmail,
+            student.StudentDateOfBirth,
+            student.StudentCreatedAt,
+            student.DepartmentId
+        );
     }
 
     public async Task<IReadOnlyCollection<Student>> GetAll(CancellationToken cancellationToken)
