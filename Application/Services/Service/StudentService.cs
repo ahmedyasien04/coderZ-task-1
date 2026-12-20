@@ -1,11 +1,11 @@
 using UniversityManagmentSystem.Application.Services.Interfaces;
 using UniversityManagmentSystem.Domain.Entities;
-using UniversityManagmentSystem.Infrastructure;
+using UniversityManagmentSystem.Application.IRepositories;
 namespace UniversityManagmentSystem.Application.Services.Service;
     public class StudentService:IStudentService
     {
-        private readonly StudentRepository repo;
-        public StudentService(StudentRepository studentRepository)
+        private readonly IStudentRepository repo;
+        public StudentService(IStudentRepository studentRepository)
     {
         repo=studentRepository;
     }

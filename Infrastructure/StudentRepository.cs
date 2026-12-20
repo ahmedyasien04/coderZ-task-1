@@ -116,17 +116,16 @@ namespace UniversityManagmentSystem.Infrastructure;
    public async Task<bool> DeleteStudent(int id, CancellationToken cancellationToken)
     {
          const string sql="""
-        DELETE * FROM Students WHERE StudentId=@id;
+        DELETE FROM Students WHERE StudentId=@id;
         """;
         await using var connection=new SqlConnection(_connectionString);
         await connection.OpenAsync(cancellationToken);
 
         await using var command=new SqlCommand(sql,connection);
-        command.Parameters.Add("@id",System.Data.SqlDbType.Int).Value=id;
+        command.Parameters.Add("@id",SqlDbType.Int).Value=id;
 
-        await using var reader=await command.ExecuteReaderAsync(System.Data.CommandBehavior.SingleRow,cancellationToken);
-       if(!await reader.ReadAsync(cancellationToken))return false;
-        else return true;
+        var rowsAffected=await command.ExecuteNonQueryAsync(cancellationToken);
+        return rowsAffected>0;
     }
     //helper method to create a new object from returned record
         public static Student MapStudent(SqlDataReader reader)

@@ -18,6 +18,8 @@ namespace UniversityManagmentSystem.API.Controllers;
    [HttpGet("{id:int}")]
     public async Task<ActionResult<StudentResponseDTO?>> GetStudentById(int id,CancellationToken cancellationToken)
     {
+        if(id<=0)return BadRequest("Student Id Invalid");
+
         var student=await service.GetStudentById(id,cancellationToken);
         if(student is null) return NotFound();
         else return Ok(student);
@@ -32,6 +34,7 @@ namespace UniversityManagmentSystem.API.Controllers;
     [HttpPut("{id:int}")]
     public async Task<ActionResult<bool>> UpdateStudent(int id,[FromBody] UpdateStudentRequestDTO dto,CancellationToken cancellationToken)
     {
+        if(id<=0) return BadRequest("Student Id Invalid");
         var updated=await service.UpdateStudent(id,dto,cancellationToken);
         if(updated is false) return NotFound();
 
@@ -40,8 +43,9 @@ namespace UniversityManagmentSystem.API.Controllers;
     [HttpDelete("{id:int}")]  
     public async Task<ActionResult<bool>> DeleteStudent( int id,CancellationToken cancellationToken)
     {
+        if(id<=0) return BadRequest("Student Id Invalid");
         var deleted=await service.DeleteStudent(id,cancellationToken);
-        if(deleted is false)return NotFound();
+        if(!deleted)return NotFound();
         
         return NoContent();
     }  
