@@ -40,7 +40,7 @@ namespace UniversityManagmentSystem.Application.Services.Service;
     }
    public async Task<bool> DeleteStudent(int id, CancellationToken cancellationToken)
     {
-        var student =repo.GetStudent(id,cancellationToken);
+        var student=await repo.GetStudent(id,cancellationToken);
         if(student is null)
         return false;
         
