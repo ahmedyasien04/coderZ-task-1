@@ -29,17 +29,15 @@ namespace UniversityManagmentSystem.Domain.Entities;
             DepartmentId=deptId,
          };
     }
-     public static Student CreateStudent(string name, string email, DateOnly birthdate,
-                      DateTime createdAt, int deptId)
+     public static Student CreateStudent(string name,string email,DateOnly birthdate,int deptId)
     {
         if(string.IsNullOrWhiteSpace(name)) throw new ArgumentException("Name is missing");
-        if(createdAt>DateTime.UtcNow) throw new ArgumentException("Enrollment date and time cannot be newer than current date and time");
          
          return new Student{
             StudentName=name,
             StudentEmail=email,
             StudentDateOfBirth=birthdate,
-            StudentCreatedAt=createdAt,
+            StudentCreatedAt=DateTime.UtcNow,
             DepartmentId=deptId,
          };
     }

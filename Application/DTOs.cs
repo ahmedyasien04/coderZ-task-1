@@ -13,7 +13,6 @@ namespace UniversityManagmentSystem.Application;
    public record StudentCourseResponseDTO(int Id,string name,string email, DateOnly birthdate,
                                          DateTime cretaedAt, int deptId); 
 
-    public record CreateStudentRequestDTO(string name, string email, DateOnly birthdate,
-                                         DateTime createdAt, int deptId); 
+    public record CreateStudentRequestDTO(string name,string email,DateOnly birthdate,int deptId); 
      public record UpdateStudentRequestDTO(string name, string email, DateOnly birthdate,
                                          DateTime createdAt, int deptId);  

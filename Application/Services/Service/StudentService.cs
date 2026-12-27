@@ -12,7 +12,7 @@ namespace UniversityManagmentSystem.Application.Services.Service;
     public async Task<StudentResponseDTO?> CreateNewStudent(CreateStudentRequestDTO studentdto,CancellationToken cancellationToken)
     {
         var student=Student.CreateStudent(studentdto.name,studentdto.email,
-                                  studentdto.birthdate,studentdto.createdAt,studentdto.deptId);
+                                  studentdto.birthdate,studentdto.deptId);
         var created=await repo.CreateStudent(student,cancellationToken);
        if(created is null)return null;
         return MapToResponseDTO(created);                          
