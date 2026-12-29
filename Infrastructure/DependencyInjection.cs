@@ -6,6 +6,7 @@ namespace UniversityManagmentSystem.Infrastructure;
                                          IConfiguration configuration)
     {
         services.AddScoped<IDepartmentRepository, DepartmentRepository>();
+        services.AddScoped<ICourseRepository,CourseRepository>();
         services.AddScoped<IStudentRepository, StudentRepository>();
 
         return services;

@@ -1,6 +1,9 @@
+using System.ComponentModel.DataAnnotations;
+
 namespace UniversityManagmentSystem.Domain.Entities;
     public class Course
     {
+        [Key]
         public int CourseCode{get;private set;}
         public string CourseName{get;private set;}=string.Empty;
         public int CreditHours{get;private set;}
@@ -36,5 +39,6 @@ namespace UniversityManagmentSystem.Domain.Entities;
             CreditHours=credit,
         };
      }
+   
     }
 

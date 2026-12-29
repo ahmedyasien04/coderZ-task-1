@@ -9,7 +9,7 @@ namespace UniversityManagmentSystem.Application;
     public record DepartmentResponseDTO(int id,string name, string description);
    public record StudentResponseDTO(int Id,string name,string email, DateOnly birthdate,
                                    DateTime cretaedAt, int deptId);
-   public record CourseResponseDTO(string code, string name, int creditHours);
+   public record CourseResponseDTO(int code, string name, int creditHours);
    public record StudentCourseResponseDTO(int Id,string name,string email, DateOnly birthdate,
                                          DateTime cretaedAt, int deptId); 
 
