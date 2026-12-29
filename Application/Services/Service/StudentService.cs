@@ -5,12 +5,19 @@ namespace UniversityManagmentSystem.Application.Services.Service;
     public class StudentService:IStudentService
     {
         private readonly IStudentRepository repo;
-        public StudentService(IStudentRepository studentRepository)
+        private readonly IDepartmentRepository departmentRepository;
+        public StudentService(IStudentRepository studentRepository,IDepartmentRepository deptRepo)
     {
         repo=studentRepository;
+        departmentRepository=deptRepo;
     }
     public async Task<StudentResponseDTO?> CreateNewStudent(CreateStudentRequestDTO studentdto,CancellationToken cancellationToken)
     {
+       var dept=await departmentRepository.GetDepartmentById(studentdto.deptId, cancellationToken);
+       if (dept is null)
+    {
+        throw new ArgumentException($"Department with ID {studentdto.deptId} does not exist.");
+    }
         var student=Student.CreateStudent(studentdto.name,studentdto.email,
                                   studentdto.birthdate,studentdto.deptId);
         var created=await repo.CreateStudent(student,cancellationToken);
@@ -30,6 +37,11 @@ namespace UniversityManagmentSystem.Application.Services.Service;
     }
     public async Task<bool> UpdateStudent(int id,UpdateStudentRequestDTO studentdto, CancellationToken cancellationToken)
     {
+        var dept=await departmentRepository.GetDepartmentById(studentdto.deptId, cancellationToken);
+        if (dept is null)
+       {
+         throw new ArgumentException($"Department with ID {studentdto.deptId} does not exist.");
+       }
         var student=await repo.GetStudent(id,cancellationToken);
         if(student is null) return false;
         

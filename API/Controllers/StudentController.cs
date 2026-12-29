@@ -10,10 +10,17 @@ namespace UniversityManagmentSystem.API.Controllers;
     [HttpPost]
     public async Task<ActionResult<StudentResponseDTO>> CreateNewStudent([FromBody]CreateStudentRequestDTO dto,CancellationToken cancellationToken)
     {
-        var student=await service.CreateNewStudent(dto,cancellationToken);
-        if(student is null) return Problem("Failed to create");
+       try
+    {
+        var student = await service.CreateNewStudent(dto, cancellationToken);
+        if (student is null) return Problem("Failed to create");
 
         return CreatedAtAction(nameof(GetStudentById),new{id=student.Id},student);
+    }
+      catch (ArgumentException ex)
+    {
+        return BadRequest(new{message=ex.Message});
+    }
     }
    [HttpGet("{id:int}")]
     public async Task<ActionResult<StudentResponseDTO?>> GetStudentById(int id,CancellationToken cancellationToken)
@@ -35,10 +42,17 @@ namespace UniversityManagmentSystem.API.Controllers;
     public async Task<ActionResult<bool>> UpdateStudent(int id,[FromBody] UpdateStudentRequestDTO dto,CancellationToken cancellationToken)
     {
         if(id<=0) return BadRequest("Student Id Invalid");
-        var updated=await service.UpdateStudent(id,dto,cancellationToken);
-        if(updated is false) return NotFound();
+       try
+    {
+        var updated = await service.UpdateStudent(id, dto, cancellationToken);
+        if (updated is false) return NotFound();
 
         return NoContent();
+    }
+    catch (ArgumentException ex)
+    {
+        return BadRequest(new { message = ex.Message });
+    }
     }
     [HttpDelete("{id:int}")]  
     public async Task<ActionResult<bool>> DeleteStudent( int id,CancellationToken cancellationToken)

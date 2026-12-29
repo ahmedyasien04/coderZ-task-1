@@ -6,5 +6,5 @@ namespace UniversityManagmentSystem.Application.IRepositories;
         Task<Course> CreateCourse(Course course, CancellationToken cancellationToken);
         Task<IReadOnlyCollection<Course>> GetAll(CancellationToken cancellationToken);
         Task<bool> UpdateCourse(Course course, CancellationToken cancellationToken);
-        void Delete(string courseCode, CancellationToken cancellationToken);
+        Task<bool> Delete(string courseCode, CancellationToken cancellationToken);
     }

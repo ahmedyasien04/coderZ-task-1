@@ -17,7 +17,7 @@ builder.Services.AddSwaggerGen(options =>
         Version="v1"
     });
 });
-
+builder.Services.AddScoped<IDepartmentService, DepartmentService>();
 builder.Services.AddScoped<IStudentService, StudentService>();
 builder.Services.AddInfrastructure(builder.Configuration);
 

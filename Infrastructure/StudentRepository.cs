@@ -128,7 +128,7 @@ namespace UniversityManagmentSystem.Infrastructure;
         return rowsAffected>0;
     }
     //helper method to create a new object from returned record
-        public static Student MapStudent(SqlDataReader reader)
+    public static Student MapStudent(SqlDataReader reader)
     {
         int Id=reader.GetOrdinal("StudentId");
         int Name=reader.GetOrdinal("StudentName");

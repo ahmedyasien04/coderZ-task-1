@@ -32,6 +32,7 @@ namespace UniversityManagmentSystem.Domain.Entities;
      public static Student CreateStudent(string name,string email,DateOnly birthdate,int deptId)
     {
         if(string.IsNullOrWhiteSpace(name)) throw new ArgumentException("Name is missing");
+        if(string.IsNullOrWhiteSpace(email)) throw new ArgumentException("Email is missing");
          
          return new Student{
             StudentName=name,
@@ -50,7 +51,6 @@ namespace UniversityManagmentSystem.Domain.Entities;
         StudentEmail=email;
         StudentDateOfBirth=birthdate;
         StudentCreatedAt=createdAt;
-        DepartmentId=deptId;
-        
+        DepartmentId=deptId; 
     }
     }
